@@ -110,7 +110,7 @@
     .signoff-feedback { display: none; margin-top: 6px; padding: 6px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; background: #dcfce7; color: #166534; border: 1px solid #86efac; align-items: center; justify-content: space-between; gap: 6px; }
 
     .qty-alert-sidebar { display: none; margin: 7px 0 6px; padding: 8px 10px; border-radius: 7px; border: 2px solid #dc2626; background: #fef2f2; color: #991b1b; font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 700; }
-    .viewer-qty-alert { display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; margin-bottom: 6px; border-radius: 7px; background: #dc2626; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; }
+    .viewer-qty-alert { display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; margin-bottom: 6px; border-radius: 7px; background: #dc2626; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; flex-shrink: 0; }
     .viewer-qty-pill { padding: 2px 9px; border-radius: 99px; background: #facc15; color: #450a0a; font-size: 11px; font-weight: 700; }
 
     .result-box { display: none; margin-top: 8px; }
@@ -128,7 +128,7 @@
     .stage-step-meta { font-size: 10px; text-align: right; color: #15803d; }
 
     .right-control-card { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; padding: 10px 12px; width: 100%; flex: 1; display: flex; flex-direction: column; height: calc(100vh - 20px); max-height: calc(100vh - 20px); overflow: hidden; }
-    .right-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 7px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+    .right-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 7px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; flex-shrink: 0; }
 
     #rightMatrixSubPanel { display: none; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
     .top-overview-zone { flex: 0 0 32%; min-height: 155px; max-height: 35%; display: flex; flex-direction: column; gap: 6px; overflow: hidden; margin-bottom: 8px; }
@@ -145,7 +145,7 @@
     .dash-table td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
 
     #designViewerSubPanel { display: flex; flex: 1; flex-direction: column; min-height: 0; max-height: 100%; overflow: hidden; }
-    .pdf-toolbar { display: none; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+    .pdf-toolbar { display: none; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; flex-wrap: wrap; flex-shrink: 0; }
     .zoom-controls, .toolbar-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .btn-zoom { background: #e2e8f0; color: #0f172a; border: none; border-radius: 6px; padding: 5px 9px; font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .btn-mode-view { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; border-radius: 6px; padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
@@ -162,11 +162,37 @@
     .file-pill { background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .file-pill.active { background: #2563eb; color: #fff; border-color: #1d4ed8; }
 
-    .pdf-scroll-wrapper { flex: 1; min-height: 0; width: 100%; height: 100%; overflow: auto; border-radius: 6px; background: #f8fafc; position: relative; border: 1px solid #e2e8f0; }
-    .pdf-zoom-stage { width: 100%; height: 100%; position: relative; }
-    .pdf-frame { width: 100%; height: 100%; border: none; display: block; transform-origin: 0 0; }
+    .pdf-scroll-wrapper { flex: 1; min-height: 0; width: 100%; height: 100%; overflow: auto; border-radius: 6px; background: #f8fafc; position: relative; border: 1px solid #e2e8f0; padding: 6px; }
+    .pdf-zoom-stage { width: 100%; min-height: 100%; position: relative; display: flex; flex-direction: column; }
+    .pdf-frame { width: 100%; height: 100%; min-height: 76vh; border: none; display: block; transform-origin: 0 0; }
     .design-img-view { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; display: none; transform-origin: 0 0; margin: 0 auto; }
     .pdf-empty { flex: 1; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 13px; font-style: italic; flex-direction: column; gap: 8px; text-align: center; padding: 16px; }
+
+    /* LƯỚI THUMBNAIL + LIGHTBOX PHÓNG TO */
+    .thumb-grid { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; flex: 1; }
+    .thumb-grid.multi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .thumb-card { border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #0f172a; display: flex; flex-direction: column; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .thumb-card-head { padding: 6px 10px; background: #1e293b; color: #fff; font-size: 11px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .thumb-card-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .thumb-card-actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .btn-thumb-full { background: #059669; color: #fff; border: none; border-radius: 5px; padding: 2px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .btn-thumb-pdf { background: #0284c7; color: #fff; border: none; border-radius: 5px; padding: 2px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .thumb-card-body { background: #fff; display: flex; align-items: center; justify-content: center; padding: 4px; overflow: hidden; flex: 1; }
+    .thumb-card-img { width: 100%; height: 46vh; object-fit: contain; cursor: zoom-in; display: block; }
+    .thumb-grid:not(.multi) .thumb-card-img { height: 74vh; }
+    .thumb-card-iframe { width: 100%; height: 46vh; border: none; display: block; }
+    .thumb-grid:not(.multi) .thumb-card-iframe { height: 74vh; }
+
+    .img-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(2, 6, 23, 0.92); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; }
+    .img-lightbox.open { display: flex; }
+    .lb-title { color: #e2e8f0; font-size: 12px; font-weight: 700; }
+    .lb-stage { display: flex; align-items: center; gap: 12px; max-width: 100%; }
+    .lb-nav { background: rgba(255,255,255,0.12); color: #fff; border: none; border-radius: 10px; padding: 22px 12px; font-size: 20px; font-weight: 700; cursor: pointer; }
+    .lb-img { max-height: 82vh; max-width: 84vw; object-fit: contain; border-radius: 8px; background: #fff; }
+    .lb-actions { display: flex; gap: 10px; }
+    .lb-link, .lb-close { padding: 6px 14px; border-radius: 7px; font-size: 12px; font-weight: 700; border: none; cursor: pointer; text-decoration: none; }
+    .lb-link { background: #0284c7; color: #fff; }
+    .lb-close { background: #475569; color: #fff; }
 
     .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .history-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; color: #334155; text-transform: uppercase; }
@@ -174,15 +200,14 @@
     .history-item { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; gap: 6px; }
     .badge-ok { background: #dcfce7; color: #166534; padding: 2px 5px; border-radius: 4px; font-size: 10px; font-weight: 700; }
     .badge-queue { background: #fef9c3; color: #854d0e; padding: 2px 5px; border-radius: 4px; font-size: 10px; font-weight: 700; }
-    .badge-undone { background: #f1f5f9; color: #64748b; padding: 2px 5px; border-radius: 4px; font-size: 10px; font-weight: 700; text-decoration: line-through; }
-    .btn-undo-sm { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 700; cursor: pointer; }
     .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     @media (max-width: 960px) {
       .main-layout { flex-direction: column; gap: 10px; min-height: auto; }
       .left-panel { flex: none; width: 100%; max-width: 100%; }
-      .right-control-card { height: 72vh; max-height: 72vh; }
+      .right-control-card { height: 76vh; max-height: 76vh; }
+      .thumb-grid.multi { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -214,29 +239,7 @@
             <div class="user-stage-line" id="displayStageName">Công đoạn: ...</div>
           </div>
           <div class="user-actions">
-            <button class="btn-mini" onclick="openChangePassBox()">🔑 Đổi MK</button>
             <button class="btn-mini" onclick="logoutAccount()">🚪 Đăng xuất</button>
-          </div>
-        </div>
-
-        <div id="changePassBox" class="change-pass-box">
-          <div class="change-pass-title">🔑 Đổi mật khẩu nhân sự</div>
-          <div class="pass-wrapper">
-            <input type="password" id="oldPassInput" class="text-input" placeholder="Mật khẩu hiện tại...">
-            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('oldPassInput')">👁️</button>
-          </div>
-          <div class="pass-wrapper">
-            <input type="password" id="newPassInput" class="text-input" placeholder="Mật khẩu mới (>= 4 ký tự)...">
-            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('newPassInput')">👁️</button>
-          </div>
-          <div class="pass-wrapper">
-            <input type="password" id="confirmPassInput" class="text-input" placeholder="Nhập lại mật khẩu mới...">
-            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('confirmPassInput')">👁️</button>
-          </div>
-          <div id="changePassMsg" class="msg-box"></div>
-          <div style="display:flex; gap:6px;">
-            <button id="saveNewPassBtn" class="btn btn-stage-go" style="flex:1;" onclick="submitChangePassword()">💾 Lưu MK</button>
-            <button class="btn btn-snap" style="flex:0.6;" onclick="closeChangePassBox()">Hủy</button>
           </div>
         </div>
 
@@ -297,18 +300,7 @@
                 <option value="ALL">Thời gian: Tất cả</option>
                 <option value="OVERDUE">⚠️ Quá hạn giao</option>
                 <option value="TODAY">⚡ Hạn hôm nay</option>
-                <option value="NEXT_3_DAYS">📅 3 ngày tới</option>
-                <option value="NEXT_7_DAYS">🗓️ 7 ngày tới</option>
               </select>
-            </div>
-            <div class="filter-grid-3">
-              <select id="pendingDateTypeFilter" class="select-box" style="margin-bottom:0;" onchange="populatePendingDateOptions()">
-                <option value="shipDate">Ngày: Giao DK</option>
-                <option value="orderDate">Ngày: Đặt khách</option>
-                <option value="receivedDate">Ngày: Nhận NTH</option>
-              </select>
-              <select id="pendingDateValueFilter" class="select-box" style="margin-bottom:0;" onchange="renderPendingView()"><option value="">-- Ngày cụ thể --</option></select>
-              <button type="button" class="btn-mini" onclick="loadPendingOrders(true)">🔄</button>
             </div>
             <input type="text" id="pendingSearchInput" class="text-input" style="margin-bottom:0;" placeholder="🔎 Lọc từ khóa..." oninput="renderPendingView()">
           </div>
@@ -407,13 +399,6 @@
           </div>
           <div class="bottom-detail-zone">
             <div class="detail-header-bar">
-              <div class="drill-sub-tabs">
-                <button type="button" id="subTabSkuTreeBtn" class="btn-mini active-sub" onclick="setDrillMode('sku_tree')">📦 SKU × Khách</button>
-                <button type="button" id="subTabSheetTreeBtn" class="btn-mini" onclick="setDrillMode('sheet_tree')">🗂️ Sheet × Khách</button>
-                <button type="button" id="subTabOrdersBtn" class="btn-mini" onclick="setDrillMode('orders')">📄 Danh sách đơn</button>
-                <button type="button" id="btnExpandAllGroups" class="btn-mini" onclick="toggleExpandAllCustomers()">↕ Mở/Thu tất cả</button>
-                <button type="button" id="btnBackDrill" class="btn-mini" style="display:none;" onclick="clearCellDrillFilter()">⬅ Bỏ lọc ô</button>
-              </div>
               <span id="detailCountLabel" style="font-weight:700;">Đang tải...</span>
             </div>
             <div class="detail-table-wrap">
@@ -425,6 +410,7 @@
         <div id="designViewerSubPanel">
           <div id="pdfToolbar" class="pdf-toolbar">
             <div class="zoom-controls">
+              <button class="btn-zoom" onclick="renderDesignThumbGrid()">🖼️ Lưới Thumbnail</button>
               <button class="btn-zoom" onclick="changeZoom(-25)">➖</button>
               <span id="zoomLevelText" class="zoom-label">100%</span>
               <button class="btn-zoom" onclick="changeZoom(25)">➕</button>
@@ -473,7 +459,6 @@
     var GAS_LOOKUP_URL = "https://script.google.com/macros/s/AKfycbwGERUcMOOi1CTHuR53hbdKeNCCQ9XFvnWRhJJ8YuHApst_8WX5RD4ee1H790FR6bWB/exec";
     var GAS_STAGE_URL = "https://script.google.com/macros/s/AKfycbysIfHagt9vEbogI_zrovUd5rZ9N_I6lIw9CrzeDQYCI8fW6qxVETAD9WT-EclBE0Ca/exec";
 
-    var UNDO_WINDOW_MS = 60000;
     var AUTH_KEY = "nth_all_auth_v4";
     var STAFF_CACHE_KEY = "nth_staff_list_cache_v1";
     var HISTORY_STORAGE_KEY = "nth_all_history_v4";
@@ -489,15 +474,11 @@
     ];
     var FALLBACK_STAFF = [{ name: "Đỗ Xuân Chiến", dept: "Điều hành", defaultStage: "QC Kiểm tra" }];
 
-    var activeTab = "design", drillMode = "sku_tree", expandedCustomers = {}, allExpanded = true;
-    var cellFilterCust = "", cellFilterChild = "", cellFilterDate = "";
-    var currentProfile = null, staffDirectory = [], activeOrderCode = "", pendingSignoffAfterLogin = false;
-    var latestToastRecordId = "", latestSignoffRecordId = "";
-    var orderCache = {}, stageProgressCache = {}, pendingOrdersCache = [], activePendingUrgency = "";
-    var historyItems = [], syncQueue = [], isSyncingQueue = false, batchDebounceTimer = null;
+    var activeTab = "design", currentProfile = null, staffDirectory = [], activeOrderCode = "";
+    var orderCache = {}, stageProgressCache = {}, pendingOrdersCache = [], historyItems = [], syncQueue = [];
     var designPreloadCount = 0, progressPreloadCount = 0;
-    var currentZoom = 100, lastScanCode = "", lastScanTime = 0;
-    var currentFolderFiles = [], currentFileIndex = 0, currentRenderedUrl = "", useIframeFallback = false, previewTimeoutTimer = null, highResMode = false;
+    var currentZoom = 100, currentFolderFiles = [], currentFileIndex = 0, currentRenderedUrl = "", useIframeFallback = false, previewTimeoutTimer = null, highResMode = false;
+    var LB_ITEMS = [], LB_IDX = 0;
 
     var inputEl = document.getElementById('orderInput');
     var mainBtnEl = document.getElementById('mainActionBtn');
@@ -506,11 +487,7 @@
     var queueBadgeEl = document.getElementById('queueBadgeText');
     var signoffBoxEl = document.getElementById('signoffBox');
     var signoffLabelEl = document.getElementById('signoffOrderLabel');
-    var dupWarnEl = document.getElementById('dupWarnBanner');
     var btnCompleteEl = document.getElementById('btnCompleteStage');
-    var signoffFbEl = document.getElementById('signoffFeedback');
-    var signoffFbTextEl = document.getElementById('signoffFbText');
-    var signoffUndoBtnEl = document.getElementById('signoffUndoBtn');
     var resultEl = document.getElementById('resultBox');
     var specsEl = document.getElementById('specsText');
     var trackerBoxEl = document.getElementById('progressTrackerBox');
@@ -556,8 +533,7 @@
     function indexPreloadedItems(items) {
       var count = 0;
       for (var i = 0; i < items.length; i++) {
-        var row = items[i];
-        if (!row || !row[0]) continue;
+        var row = items[i]; if (!row || !row[0]) continue;
         var code = normalizeOrderCode(row[0]);
         var fullUrl = expandDriveUrl(row[1] || "");
         var isFolder = fullUrl.indexOf("/folders/") !== -1;
@@ -568,40 +544,21 @@
             return { name: f.name || f.n || ("Link " + (idx + 1)), url: u, mimeType: f.mimeType || "" };
           }).filter(function(x) { return Boolean(x.url); });
         }
-        var firstFileUrl = files.length > 0 ? files[0].url : fullUrl;
-        orderCache[code] = {
-          orderCode: code,
-          pdfUrl: firstFileUrl,
-          origUrl: fullUrl,
-          specs: row[2] || "",
-          isFolder: isFolder || files.length > 1,
-          files: files,
-          resolved: files.length > 0 || !isFolder
-        };
+        orderCache[code] = { orderCode: code, pdfUrl: files.length > 0 ? files[0].url : fullUrl, origUrl: fullUrl, specs: row[2] || "", isFolder: isFolder || files.length > 1, files: files, resolved: files.length > 0 || !isFolder };
         count++;
       }
       return count;
     }
 
-    (function restoreLocalCache() {
-      try {
-        var parsed = JSON.parse(localStorage.getItem(PRELOAD_STORAGE_KEY) || 'null');
-        if (parsed && Array.isArray(parsed.items)) designPreloadCount = indexPreloadedItems(parsed.items);
-      } catch (e) {}
-      updateCacheSummaryText();
-    })();
-
     function preloadRecentOrders(isManual) {
       syncBtnEl.disabled = true;
       if (isManual) cacheStatusEl.innerText = "⏳ Đang đồng bộ...";
-      var cbName = 'nthPreload_' + Date.now();
-      var s = document.createElement('script');
+      var cbName = 'nthPreload_' + Date.now(), s = document.createElement('script');
       window[cbName] = function(res) {
         delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
         syncBtnEl.disabled = false;
         if (res && res.success && Array.isArray(res.items)) {
-          orderCache = {};
-          designPreloadCount = indexPreloadedItems(res.items);
+          orderCache = {}; designPreloadCount = indexPreloadedItems(res.items);
           try { localStorage.setItem(PRELOAD_STORAGE_KEY, JSON.stringify({ items: res.items, ts: Date.now() })); } catch (e) {}
         }
         updateCacheSummaryText();
@@ -619,6 +576,100 @@
     }
     function changeZoom(d) { currentZoom = Math.min(400, Math.max(100, currentZoom + d)); applyZoom(); }
     function resetZoom() { currentZoom = 100; applyZoom(); pdfScrollWrapperEl.scrollTop = 0; pdfScrollWrapperEl.scrollLeft = 0; }
+
+    function fallbackThumbToIframe(imgEl, previewUrl) {
+      var iframe = document.createElement('iframe');
+      iframe.src = previewUrl;
+      iframe.className = 'thumb-card-iframe';
+      iframe.setAttribute('allow', 'autoplay');
+      imgEl.replaceWith(iframe);
+    }
+
+    function renderDesignThumbGrid() {
+      var files = currentFolderFiles || [];
+      if (!files.length) return;
+      LB_ITEMS = [];
+      pdfToolbarEl.style.display = 'flex';
+      pdfScrollWrapperEl.style.display = 'block';
+      pdfEmptyEl.style.display = 'none';
+      pdfFrameEl.style.display = 'none';
+      designImageEl.style.display = 'none';
+
+      var oldGrid = document.getElementById('designThumbGridWrap');
+      if (oldGrid) oldGrid.remove();
+
+      var wrap = document.createElement('div');
+      wrap.id = 'designThumbGridWrap';
+      wrap.className = 'thumb-grid' + (files.length > 1 ? ' multi' : '');
+
+      wrap.innerHTML = files.map(function(f, idx) {
+        var u = f.url || '';
+        var dId = extractDriveFileId(u);
+        var thumb = dId ? ('https://lh3.googleusercontent.com/d/' + dId + '=s1024') : u;
+        var fullThumb = dId ? ('https://lh3.googleusercontent.com/d/' + dId + '=s2048') : u;
+        var prev = dId ? ('https://drive.google.com/file/d/' + dId + '/preview') : u;
+        var lbIdx = LB_ITEMS.length;
+        LB_ITEMS.push({ thumb: fullThumb, orig: u, name: f.name || ('File ' + (idx + 1)) });
+
+        return '<div class="thumb-card">' +
+          '<div class="thumb-card-head">' +
+            '<span class="thumb-card-title">' + (idx + 1) + '. ' + escapeHtml(f.name || ('Link ' + (idx + 1))) + '</span>' +
+            '<div class="thumb-card-actions">' +
+              '<button type="button" class="btn-thumb-full" onclick="openLightboxIdx(' + lbIdx + ')">🔍 Full</button>' +
+              '<button type="button" class="btn-thumb-pdf" onclick="openPdfFromGrid(' + idx + ')">📄 PDF</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="thumb-card-body">' +
+            '<img class="thumb-card-img" src="' + thumb + '" data-prev="' + prev + '" ' +
+              'onerror="fallbackThumbToIframe(this, this.dataset.prev)" ' +
+              'onclick="openLightboxIdx(' + lbIdx + ')" alt="' + escapeHtml(f.name || '') + '">' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      pdfZoomStageEl.appendChild(wrap);
+    }
+
+    function openPdfFromGrid(idx) {
+      var oldGrid = document.getElementById('designThumbGridWrap');
+      if (oldGrid) oldGrid.remove();
+      currentFileIndex = idx;
+      updateMultiFileBar();
+      renderSingleFileUrl(currentFolderFiles[idx].url, true);
+    }
+
+    function openLightboxIdx(idx) {
+      if (!LB_ITEMS.length) return;
+      LB_IDX = Math.max(0, Math.min(idx, LB_ITEMS.length - 1));
+      var lb = document.getElementById('imgLightbox');
+      if (!lb) {
+        document.body.insertAdjacentHTML('beforeend',
+          '<div id="imgLightbox" class="img-lightbox" onclick="if(event.target===this)this.classList.remove(\'open\')">' +
+            '<div id="lbTitle" class="lb-title"></div>' +
+            '<div class="lb-stage">' +
+              '<button type="button" class="lb-nav" onclick="stepLightbox(-1)">‹</button>' +
+              '<img id="lbImg" class="lb-img">' +
+              '<button type="button" class="lb-nav" onclick="stepLightbox(1)">›</button>' +
+            '</div>' +
+            '<div class="lb-actions">' +
+              '<a id="lbLink" target="_blank" class="lb-link">↗ Mở bản gốc</a>' +
+              '<button type="button" class="lb-close" onclick="document.getElementById(\'imgLightbox\').classList.remove(\'open\')">✕ Đóng</button>' +
+            '</div>' +
+          '</div>'
+        );
+        lb = document.getElementById('imgLightbox');
+      }
+      var it = LB_ITEMS[LB_IDX];
+      document.getElementById('lbTitle').textContent = (LB_IDX + 1) + ' / ' + LB_ITEMS.length + ' • ' + (it.name || '');
+      document.getElementById('lbImg').src = it.thumb;
+      document.getElementById('lbLink').href = it.orig || it.thumb;
+      lb.classList.add('open');
+    }
+
+    function stepLightbox(delta) {
+      if (!LB_ITEMS.length) return;
+      openLightboxIdx((LB_IDX + delta + LB_ITEMS.length) % LB_ITEMS.length);
+    }
 
     function renderSingleFileUrl(fileUrl, forceIframe) {
       if (previewTimeoutTimer) { clearTimeout(previewTimeoutTimer); previewTimeoutTimer = null; }
@@ -666,8 +717,7 @@
       if (total <= 1) { multiFileBarEl.style.display = 'none'; return; }
       multiFileBarEl.style.display = 'flex';
       multiFileCountEl.innerText = '📁 Có ' + total + ' link/file (Đang xem ' + (currentFileIndex + 1) + '/' + total + ')';
-      btnPrevFileEl.disabled = currentFileIndex <= 0;
-      btnNextFileEl.disabled = currentFileIndex >= total - 1;
+      btnPrevFileEl.disabled = currentFileIndex <= 0; btnNextFileEl.disabled = currentFileIndex >= total - 1;
       multiFilePillsEl.innerHTML = '';
       currentFolderFiles.forEach(function(f, i) {
         var b = document.createElement('button');
@@ -691,15 +741,22 @@
       currentFileIndex = 0;
 
       var folderUrl = (origUrl && origUrl.indexOf('/folders/') !== -1) ? origUrl : '';
-      btnOpenFolderEl.href = folderUrl || '#';
-      btnOpenFolderEl.style.display = folderUrl ? 'inline-flex' : 'none';
+      btnOpenFolderEl.href = folderUrl || '#'; btnOpenFolderEl.style.display = folderUrl ? 'inline-flex' : 'none';
 
       if (hasLink || currentFolderFiles.length > 0) {
         var targetUrl = currentFolderFiles.length > 0 ? currentFolderFiles[0].url : pdfUrl;
         updateMultiFileBar();
-        renderSingleFileUrl(targetUrl, false);
+        if (currentFolderFiles.length > 0) {
+          renderDesignThumbGrid();
+        } else {
+          var oldGrid = document.getElementById('designThumbGridWrap');
+          if (oldGrid) oldGrid.remove();
+          renderSingleFileUrl(targetUrl, false);
+        }
         if (autoNewTabEl.checked) window.open(targetUrl, '_blank');
       } else {
+        var oldGrid2 = document.getElementById('designThumbGridWrap');
+        if (oldGrid2) oldGrid2.remove();
         multiFileBarEl.style.display = 'none'; pdfToolbarEl.style.display = 'none'; pdfScrollWrapperEl.style.display = 'none';
         pdfEmptyEl.style.display = 'flex'; pdfEmptyEl.innerHTML = '<div style="font-size:36px;">⚠️</div><div>Đơn #' + escapeHtml(orderCode) + ' chưa có link.</div>';
       }
@@ -707,8 +764,7 @@
 
     function runDesignLookup(cleanCode) {
       mainBtnEl.disabled = true; mainBtnEl.innerHTML = '<span class="spinner"></span>';
-      var cbName = 'nthLookup_' + Date.now();
-      var s = document.createElement('script');
+      var cbName = 'nthLookup_' + Date.now(), s = document.createElement('script');
       window[cbName] = function(res) {
         delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
         mainBtnEl.disabled = false; mainBtnEl.innerHTML = '🔍 Tra cứu';
@@ -756,7 +812,20 @@
       setRightPanelMode(tab === 'pending' ? 'matrix' : 'design');
     }
 
+    document.addEventListener('keydown', function(e) {
+      var lb = document.getElementById('imgLightbox');
+      if (!lb || !lb.classList.contains('open')) return;
+      if (e.key === 'Escape') lb.classList.remove('open');
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
     (function bootstrap() {
+      try {
+        var parsed = JSON.parse(localStorage.getItem(PRELOAD_STORAGE_KEY) || 'null');
+        if (parsed && Array.isArray(parsed.items)) designPreloadCount = indexPreloadedItems(parsed.items);
+      } catch (e) {}
+      updateCacheSummaryText();
       switchAppTab('design');
       preloadRecentOrders(false);
     })();
